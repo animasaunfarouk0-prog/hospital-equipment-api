@@ -22,4 +22,4 @@ const disconnectDB =async () => {
 };
 
 export { prisma, connectDB, disconnectDB };
-export default { prisma, connectDB, disconnectDB };
+export default prisma;

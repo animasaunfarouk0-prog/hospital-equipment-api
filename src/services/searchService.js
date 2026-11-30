@@ -1,4 +1,4 @@
-// src/services/search.service.js
+
 import { Prisma } from '@prisma/client';
 import prisma from '../config/db.js'; // exports a single PrismaClient instance
 
@@ -10,6 +10,7 @@ const escapeLike = (s) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
 
 /**
  * Find verified hospitals that currently have a piece of equipment.
+ * Each hospital appears once, with its best matching item.
  *
  * @param {object}  params
  * @param {string}  params.equipment  Search text, e.g. "oxygen"
@@ -56,7 +57,7 @@ export async function searchEquipment({
   const rows = await prisma.$queryRaw`
     SELECT r.*
     FROM (
-      SELECT
+      SELECT DISTINCT ON (h.id)
         h.id            AS hospital_id,
         h.name          AS hospital_name,
         h.address,
@@ -78,6 +79,13 @@ export async function searchEquipment({
         AND a.status <> 'UNAVAILABLE'
         AND e.name ILIKE ${pattern}
         ${stateFilter}
+      -- One row per hospital: keep its best match
+      -- (Available first, then most units, then most recently updated)
+      ORDER BY
+        h.id,
+        CASE WHEN a.status = 'AVAILABLE' THEN 0 ELSE 1 END,
+        a.quantity DESC NULLS LAST,
+        a.updated_at DESC
     ) r
     ${radiusFilter}
     ORDER BY ${orderBy}

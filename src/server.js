@@ -1,4 +1,4 @@
-// Use './app.js' if server.js is in src/, or './src/app.js' if server.js is in the root folder
+
 import app from './app.js';
 import { connectDB, disconnectDB } from './config/db.js';
 

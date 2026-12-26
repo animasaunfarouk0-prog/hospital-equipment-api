@@ -1,4 +1,3 @@
-
 # Hospital Equipment Availability Platform
 
 Find hospitals that have the medical equipment you need, right now.
@@ -37,7 +36,7 @@ When a patient needs an oxygen concentrator, a ventilator or a dialysis machine,
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/hospital-equipment-api.git
+git clone https://github.com/animasaunfarouk0-prog/hospital-equipment-api.git
 cd hospital-equipment-api
 npm install
 ```
@@ -50,7 +49,7 @@ Create a `.env` file in the project root:
 DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DBNAME"
 JWT_SECRET="a-long-random-string"
 PORT=5001
-FRONTEND_URL="http://localhost:5173"
+FRONTEND_URL="http://localhost:3000"
 NODE_ENV=development
 ```
 
@@ -58,7 +57,7 @@ NODE_ENV=development
 | ---------------- | ---------------------------------------------------------------------------- |
 | `DATABASE_URL` | Connection string for your PostgreSQL database                               |
 | `JWT_SECRET`   | Secret used to sign login tokens. Use a long random value and never share it |
-| `PORT`         | Port the API listens on (default 4000)                                       |
+| `PORT`         | Port the API listens on (default 5001)                                       |
 | `FRONTEND_URL` | The website address allowed to call the API (CORS)                           |
 | `NODE_ENV`     | Set to `development` to print every database query in the terminal         |
 
@@ -281,7 +280,7 @@ Four tables:
 
 ## Frontend
 
-The React website lives in the `frontend` folder.
+The React website lives in a separate repository: [MedGrid Hospital Equipment Finder](<[your-frontend-repo-name<>).]([github.com/animasaunfarouk0-prog/medgrid-hospital-equipment-finder.git](https://github.com/animasaunfarouk0-prog/medgrid-hospital-equipment-finder.git))
 
 ```bash
 cd frontend
@@ -291,7 +290,7 @@ npm install
 Create `frontend/.env`:
 
 ```env
-VITE_API_URL=http://localhost:4000
+VITE_API_URL=http://localhost:5001
 ```
 
 ```bash
@@ -334,10 +333,6 @@ Free hosting plans may put the backend to sleep when it is idle, so the first re
 
 The seeded hospitals are made up and their coordinates are approximate. They exist only to demonstrate the platform. Real availability data must come from verified hospitals themselves.
 
-## License
-
-Choose a license for your project (for example MIT) and add it here.
-
 ## Author
 
-Add your name and contact details here.
+Animasaun Farouk.
